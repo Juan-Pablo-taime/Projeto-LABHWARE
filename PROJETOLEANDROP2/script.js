@@ -15,6 +15,7 @@ const botaoParteDISC = document.querySelector("#divComponenteHDD input");
 const botaoParteGAB = document.querySelector("#divComponenteServer input");
 
 const frameComponentes = document.getElementById("frame-componentes");
+const marcaComponentes = document.getElementById("marca-componentes");
 
 const inputMin = document.getElementById('preco-min');
 const inputMax = document.getElementById('preco-max');
@@ -88,6 +89,15 @@ atualizarSlider();
 
 function componentes() {
     botaoParteCPU.addEventListener("click", function () {
+        marcaComponentes.innerHTML = `
+        <div>
+            <input type="checkbox" name="marca" id="amd" value="amd">
+            <label for="amd">AMD</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="intel" value="intel">
+            <label for="intel">Intel</label>
+        </div>`
         partesPC.forEach((p) => {
             if (p.id !== botaoParteCPU.id)
                 p.className = "botoesComponentesPCSelecionado";
@@ -100,6 +110,28 @@ function componentes() {
         });
     });
     botaoParteDISC.addEventListener("click", function () {
+        marcaComponentes.innerHTML = `
+        <div>
+            <input type="checkbox" name="marca" id="samsung" value="samsung">
+            <label for="samsung">Samsung</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="sandisk" value="sandisk">
+            <label for="sandisk">SanDisk</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="kingston" value="kingston">
+            <label for="kingston">Kingston</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="toshiba" value="toshiba">
+            <label for="toshiba">Toshiba</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="adata" value="adata">
+            <label for="adata">ADATA</label>
+        </div>
+        `
         partesPC.forEach((p) => {
             if (p.id !== botaoParteDISC.id)
                 p.className = "botoesComponentesPCSelecionado";
@@ -112,6 +144,28 @@ function componentes() {
         });
     });
     botaoParteGAB.addEventListener("click", function () {
+        marcaComponentes.innerHTML = `
+        <div>
+            <input type="checkbox" name="marca" id="corsair" value="corsair">
+            <label for="corsair">Corsair</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="redragon" value="redragon">
+            <label for="redragon">Redragon</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="pichau" value="pichau">
+            <label for="pichau">Pichau</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="lenovo" value="lenovo">
+            <label for="lenovo">Lenovo</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="dell" value="dell">
+            <label for="dell">Dell</label>
+        </div>
+        `
         partesPC.forEach((p) => {
             if (p.id !== botaoParteGAB.id)
                 p.className = "botoesComponentesPCSelecionado";
@@ -148,6 +202,28 @@ function componentes() {
         });
     });
     botaoParteRAM.addEventListener("click", function () {
+        marcaComponentes.innerHTML = `
+        <div>
+            <input type="checkbox" name="marca" id="samsung" value="samsung">
+            <label for="samsung">Samsung</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="crucial" value="crucial">
+            <label for="crucial">Crucial</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="kingston" value="kingston">
+            <label for="kingston">Kingston</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="toshiba" value="toshiba">
+            <label for="toshiba">Toshiba</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="adata" value="adata">
+            <label for="adata">ADATA</label>
+        </div>
+        `
         partesPC.forEach((p) => {
             if (p.id !== botaoParteRAM.id)
                 p.className = "botoesComponentesPCSelecionado";
