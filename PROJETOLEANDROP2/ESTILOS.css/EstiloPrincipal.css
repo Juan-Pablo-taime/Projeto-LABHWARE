@@ -495,7 +495,7 @@ main #botaoInicio:hover {
     -moz-box-sizing: border-box;
     box-sizing: border-box;
     width: fit-content;
-    height: 6%;
+    height: 100%;
     display:flex;/*CSS3*/
     align-items:center;/*Vertical align*/
     justify-content:center;/*horizontal align*/
@@ -516,4 +516,24 @@ main #botaoInicio:hover {
 
 #hide-frame-componentes span{
     font-family: Arial;
+    height: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#frame-componentes-nome-categoria{
+    font-size: 25px;
+}
+
+#cabecalho-nome-hide{
+    height: 32px;
+    display: flex;
+    align-items: stretch;
+    margin-top: 5%;
+}
+
+#cabecalho-nome-hide div{
+    width: 75%;
+    height: 100%;
 }

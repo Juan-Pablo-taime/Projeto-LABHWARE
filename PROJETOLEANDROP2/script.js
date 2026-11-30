@@ -32,6 +32,7 @@ const diferencaMinima = 0;
 const valorMaximoTotal = parseInt(inputMax.max);
 
 const timesButton = document.getElementById('hide-frame-componentes');
+const nameComponent = document.getElementById('frame-componentes-nome-categoria');
 
 // Troca a fonte do "DIFÍCIL"
 let fontName = 0;
@@ -93,6 +94,7 @@ atualizarSlider();
 // Muda o conteúdo de dentro das checkboxes de 'Marcas' dependendo do componente escolhido
 function componentes() {
     botaoParteCPU.addEventListener("click", function () { // Abaixo é a parte que muda o conteúdo
+        nameComponent.innerHTML = 'CPU';
         marcaComponentes.innerHTML = `
         <div>
             <input type="checkbox" name="marca" id="amd" value="amd">
@@ -114,6 +116,7 @@ function componentes() {
         });
     });
     botaoParteDISC.addEventListener("click", function () { // Armazenamento
+        nameComponent.innerHTML = 'SSD/HDD';
         marcaComponentes.innerHTML = `
         <div>
             <input type="checkbox" name="marca" id="samsung" value="samsung">
@@ -148,6 +151,7 @@ function componentes() {
         });
     });
     botaoParteGAB.addEventListener("click", function () { // Gabinete
+        nameComponent.innerHTML = 'Gabinete';
         marcaComponentes.innerHTML = `
         <div>
             <input type="checkbox" name="marca" id="corsair" value="corsair">
@@ -182,6 +186,7 @@ function componentes() {
         });
     });
     botaoParteGPU.addEventListener("click", function () { // GPU
+        nameComponent.innerHTML = 'Placa de Vídeo';
         marcaComponentes.innerHTML = `
         <div>
             <input type="checkbox" name="marca" id="nvidia" value="nvidia">
@@ -208,6 +213,7 @@ function componentes() {
         });
     });
     botaoPartePM.addEventListener("click", function () { // Placa-mãe
+        nameComponent.innerHTML = 'Placa-mãe';
         marcaComponentes.innerHTML = `
         <div>
             <input type="checkbox" name="marca" id="gigabyte" value="gigabyte">
@@ -242,6 +248,7 @@ function componentes() {
         });
     });
     botaoParteRAM.addEventListener("click", function () { // Memória RAM
+        nameComponent.innerHTML = 'RAM';
         marcaComponentes.innerHTML = `
         <div>
             <input type="checkbox" name="marca" id="samsung" value="samsung">
