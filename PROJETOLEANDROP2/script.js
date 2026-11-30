@@ -278,6 +278,24 @@ function componentes() {
             p.className = "botoesComponentesPC";
         });
     });
+    document.addEventListener('click', (event) => {
+        if (!frameComponentes.contains(event.target) && frameComponentes.classList.contains("is-visible")){
+            frameComponentes.classList.remove("is-visible");
+            frameComponentes.hidden = true;
+            partesPC.forEach((p) => {
+                p.className = "botoesComponentesPC";
+            });
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === "Escape" && frameComponentes.classList.contains("is-visible")){
+            frameComponentes.classList.remove("is-visible");
+            frameComponentes.hidden = true;
+            partesPC.forEach((p) => {
+                p.className = "botoesComponentesPC";
+            });
+        }
+    });
 }
 
 // Animação inicial da escolha de cores
