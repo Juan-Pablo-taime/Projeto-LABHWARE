@@ -8,6 +8,11 @@ const parte_3 = document.getElementById("parte-3");
 
 const partesPC = document.querySelectorAll(".botoesComponentesPC");
 const botaoParteCPU = document.querySelector("#divComponenteCPU input");
+const botaoParteGPU = document.querySelector("#divComponenteGC input");
+const botaoPartePM = document.querySelector("#divComponentePlacaMae input");
+const botaoParteRAM = document.querySelector("#divComponenteRAM input");
+const botaoParteDISC = document.querySelector("#divComponenteHDD input");
+const botaoParteGAB = document.querySelector("#divComponenteServer input");
 
 const frameComponentes = document.getElementById("frame-componentes");
 
@@ -19,6 +24,8 @@ const trilhaAtiva = document.getElementById('trilha-ativa');
 
 const diferencaMinima = 0;
 const valorMaximoTotal = parseInt(inputMax.max);
+
+const timesButton = document.getElementById('hide-frame-componentes');
 
 // const coresTema = 
 // const corTema = 
@@ -82,7 +89,7 @@ atualizarSlider();
 function componentes() {
     botaoParteCPU.addEventListener("click", function () {
         partesPC.forEach((p) => {
-            if (p.id !== "divComponenteCPU")
+            if (p.id !== botaoParteCPU.id)
                 p.className = "botoesComponentesPCSelecionado";
         });
         frameComponentes.hidden = false;
@@ -90,6 +97,73 @@ function componentes() {
             requestAnimationFrame(() => {
                 frameComponentes.className = "is-visible";
             });
+        });
+    });
+    botaoParteDISC.addEventListener("click", function () {
+        partesPC.forEach((p) => {
+            if (p.id !== botaoParteDISC.id)
+                p.className = "botoesComponentesPCSelecionado";
+        });
+        frameComponentes.hidden = false;
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                frameComponentes.className = "is-visible";
+            });
+        });
+    });
+    botaoParteGAB.addEventListener("click", function () {
+        partesPC.forEach((p) => {
+            if (p.id !== botaoParteGAB.id)
+                p.className = "botoesComponentesPCSelecionado";
+        });
+        frameComponentes.hidden = false;
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                frameComponentes.className = "is-visible";
+            });
+        });
+    });
+    botaoParteGPU.addEventListener("click", function () {
+        partesPC.forEach((p) => {
+            if (p.id !== botaoParteGPU.id)
+                p.className = "botoesComponentesPCSelecionado";
+        });
+        frameComponentes.hidden = false;
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                frameComponentes.className = "is-visible";
+            });
+        });
+    });
+    botaoPartePM.addEventListener("click", function () {
+        partesPC.forEach((p) => {
+            if (p.id !== botaoPartePM.id)
+                p.className = "botoesComponentesPCSelecionado";
+        });
+        frameComponentes.hidden = false;
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                frameComponentes.className = "is-visible";
+            });
+        });
+    });
+    botaoParteRAM.addEventListener("click", function () {
+        partesPC.forEach((p) => {
+            if (p.id !== botaoParteRAM.id)
+                p.className = "botoesComponentesPCSelecionado";
+        });
+        frameComponentes.hidden = false;
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                frameComponentes.className = "is-visible";
+            });
+        });
+    });
+    timesButton.addEventListener('click', function () {
+        frameComponentes.classList.remove("is-visible");
+        frameComponentes.hidden = true;
+        partesPC.forEach((p) => {
+            p.className = "botoesComponentesPC";
         });
     });
 }

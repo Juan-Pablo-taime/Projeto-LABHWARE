@@ -129,6 +129,13 @@ main #font-times {
 
 #logo {
     font-weight: 900;
+    user-select: none;
+}
+
+#MUDEACOR a{
+    text-decoration: none;
+    color: white;
+    display: inline-block;
 }
 
 main #dificil {
@@ -328,12 +335,13 @@ main #botaoInicio:hover {
 }
 
 #frame-componentes-filtros {
-    width: 190px;
-    background-color: rgba(0, 0, 0, 0.8);
+    width: 220px;
     padding-left: 2%;
     text-align: left;
     padding-right: 2%;
     overflow-y: scroll;
+    overflow-x: hidden;
+    margin-left: 5%;
 }
 
 #frame-componentes-filtros::-webkit-scrollbar {
@@ -472,4 +480,36 @@ main #botaoInicio:hover {
     margin-top: 8px;
     color: white;
     white-space: nowrap;
+}
+
+.lateral-esquerda{
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.8);
+
+}
+#hide-frame-componentes{
+    cursor: pointer;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    width: fit-content;
+    height: 6%;
+    display:flex;/*CSS3*/
+    align-items:center;/*Vertical align*/
+    justify-content:center;/*horizontal align*/
+    /* border: 1px solid #000; */
+    /* background-color: blue; */
+    background-color: transparent;
+    color: white;
+    font-size: 50px;
+    border: none;
+    margin-left: 2%;
+}
+
+#hide-frame-componentes:hover{
+    scale: 1.1;
+}
+
+#hide-frame-componentes span{
+    font-family: Arial;
 }
