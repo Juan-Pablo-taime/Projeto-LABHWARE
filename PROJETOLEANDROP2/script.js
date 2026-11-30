@@ -178,6 +178,20 @@ function componentes() {
         });
     });
     botaoParteGPU.addEventListener("click", function () {
+        marcaComponentes.innerHTML = `
+        <div>
+            <input type="checkbox" name="marca" id="nvidia" value="nvidia">
+            <label for="nvidia">NVIDIA</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="amd" value="amd">
+            <label for="amd">AMD</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="intel" value="intel">
+            <label for="intel">Intel</label>
+        </div>
+        `
         partesPC.forEach((p) => {
             if (p.id !== botaoParteGPU.id)
                 p.className = "botoesComponentesPCSelecionado";
@@ -190,6 +204,28 @@ function componentes() {
         });
     });
     botaoPartePM.addEventListener("click", function () {
+        marcaComponentes.innerHTML = `
+        <div>
+            <input type="checkbox" name="marca" id="gigabyte" value="gigabyte">
+            <label for="gigabyte">GIGABYTE</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="asus" value="asus">
+            <label for="asus">ASUS</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="msi" value="msi">
+            <label for="msi">MSI</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="asrock" value="asrock">
+            <label for="asrock">ASROCK</label>
+        </div>
+        <div>
+            <input type="checkbox" name="marca" id="nzxt" value="nzxt">
+            <label for="nzxt">NZXT</label>
+        </div>
+        `
         partesPC.forEach((p) => {
             if (p.id !== botaoPartePM.id)
                 p.className = "botoesComponentesPCSelecionado";
