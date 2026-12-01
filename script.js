@@ -21,7 +21,7 @@ const botaoParteGAB = document.querySelector("#divComponenteServer input");
 const frameComponentes = document.getElementById("frame-componentes");
 const marcaComponentes = document.getElementById("marca-componentes");
 
-// Referente ao slider do 'Valor Mínimo' e 'Valor Máximo'.
+// Slider do 'Valor Mínimo' e 'Valor Máximo'
 const inputMin = document.getElementById('preco-min');
 const inputMax = document.getElementById('preco-max');
 const textoMin = document.getElementById('texto-min');
@@ -33,6 +33,50 @@ const valorMaximoTotal = parseInt(inputMax.max);
 
 const timesButton = document.getElementById('hide-frame-componentes');
 const nameComponent = document.getElementById('frame-componentes-nome-categoria');
+
+// Animação de montagem do PC
+// As imagens se movem para o centro
+const areaMontagem = document.getElementById('divComponentesPC');
+const botaoMontarPC = document.getElementById('montarPC');
+let pcMontado = false;
+
+function alternarMontagemPC() {
+    const componentesMontagem = areaMontagem.querySelectorAll('.botoesComponentesPC');
+
+    if (!pcMontado) {
+        // Assegura que os itens voltem ao centro da tela
+        const centroX = window.innerWidth / 2;
+        const centroY = window.innerHeight / 2;
+
+        componentesMontagem.forEach((componente, indice) => {
+            const componenteRect = componente.getBoundingClientRect();
+            const componenteX = componenteRect.left + componenteRect.width / 2;
+            const componenteY = componenteRect.top + componenteRect.height / 2;
+
+            componente.style.setProperty('--move-x', `${centroX - componenteX}px`);
+            componente.style.setProperty('--move-y', `${centroY - componenteY}px`);
+            componente.style.setProperty('--delay', `${indice * 100}ms`);
+            componente.style.setProperty('--rotation', `${indice % 2 === 0 ? 12 : -12}deg`);
+            componente.classList.add('assembled');
+        });
+
+        areaMontagem.classList.add('montado');
+        botaoMontarPC.textContent = 'Separar peças';
+        botaoMontarPC.setAttribute('aria-pressed', 'true');
+        pcMontado = true;
+        return;
+    }
+
+    componentesMontagem.forEach((componente) =>
+    {componente.classList.remove('assembled');});
+
+    areaMontagem.classList.remove('montado');
+    botaoMontarPC.textContent = 'Montar PC';
+    botaoMontarPC.setAttribute('aria-pressed', 'false');
+    pcMontado = false;
+}
+
+botaoMontarPC.addEventListener('click', alternarMontagemPC);
 
 // Troca a fonte do "DIFÍCIL"
 let fontName = 0;
