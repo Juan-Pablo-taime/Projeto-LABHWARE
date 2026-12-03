@@ -41,7 +41,7 @@ const flashbang = document.getElementById('flashbang');
 const areaMontagem = document.getElementById('divComponentesPC');
 const botaoMontarPC = document.getElementById('montarPC');
 
-const mensagens = ['Boa, cara.', 'Parabéns,', 'Congratulations,','Então...','Muita massa, mano:', 'Selton diz:', 'Juan diz:', 'Lucas diz:', 'Luiz diz:', 'Pedro diz:', 'Leandro diz(???):', 'AÍD03---FNEBUOUSOO7X45//////////////////////////////////////']
+const mensagens = ['&#128077;', 'Muito bem!', '&#128077;', '&#128064;', 'Muita massa, mano:', 'Selton diz:', 'Juan diz:', 'Lucas diz:', 'Luiz diz:', 'Pedro diz:', 'Leandro diz(???):', 'AÍD03---FNEBUOUSOO7X45//////////////////////////////////////']
 const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)]
 let pcMontado = false;
 
