@@ -34,10 +34,15 @@ const valorMaximoTotal = parseInt(inputMax.max);
 const timesButton = document.getElementById('hide-frame-componentes');
 const nameComponent = document.getElementById('frame-componentes-nome-categoria');
 
+const flashbang = document.getElementById('flashbang');
+
 // Animação de montagem do PC
 // As imagens se movem para o centro
 const areaMontagem = document.getElementById('divComponentesPC');
 const botaoMontarPC = document.getElementById('montarPC');
+
+const mensagens = ['Boa, cara.', 'Parabéns,', 'Congratulations,','Então...','Muita massa, mano:', 'Selton diz:', 'Juan diz:', 'Lucas diz:', 'Luiz diz:', 'Pedro diz:', 'Leandro diz(???):', 'AÍD03---FNEBUOUSOO7X45//////////////////////////////////////']
+const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)]
 let pcMontado = false;
 
 function alternarMontagemPC() {
@@ -55,26 +60,47 @@ function alternarMontagemPC() {
 
             componente.style.setProperty('--move-x', `${centroX - componenteX}px`);
             componente.style.setProperty('--move-y', `${centroY - componenteY}px`);
-            componente.style.setProperty('--delay', `${indice * 100}ms`);
+            componente.style.setProperty('--delay', `${indice * 650}ms`);
             componente.style.setProperty('--rotation', `${indice % 2 === 0 ? 12 : -12}deg`);
             componente.classList.add('assembled');
         });
 
         areaMontagem.classList.add('montado');
-        botaoMontarPC.textContent = 'Separar peças';
+        botaoMontarPC.className = 'botaoKaboom';
+        partesPC.forEach((p) => {
+            p.classList.add("botoesComponentesPCKaboom");
+        });
         botaoMontarPC.setAttribute('aria-pressed', 'true');
         pcMontado = true;
+        setTimeout(() => {
+            flashbang.hidden = false;
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    flashbang.innerHTML = `
+                    <div>
+                        <h1>${mensagem}</h1>
+                        <h1>Você montou seu PC</h1>
+                    </div>
+                    `
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            flashbang.className = "flashbangOut";
+                        });
+                    });
+                });
+            });
+        }, 4000);
         return;
     }
 
-    componentesMontagem.forEach((componente) =>
-    {componente.classList.remove('assembled');});
+    componentesMontagem.forEach((componente) => { componente.classList.remove('assembled'); });
 
     areaMontagem.classList.remove('montado');
     botaoMontarPC.textContent = 'Montar PC';
     botaoMontarPC.setAttribute('aria-pressed', 'false');
     pcMontado = false;
 }
+
 
 botaoMontarPC.addEventListener('click', alternarMontagemPC);
 
@@ -334,7 +360,7 @@ function componentes() {
         });
     });
     document.addEventListener('click', (event) => { // Sai da tela ao clicar fora dela
-        if (!frameComponentes.contains(event.target) && frameComponentes.classList.contains("is-visible")){
+        if (!frameComponentes.contains(event.target) && frameComponentes.classList.contains("is-visible")) {
             frameComponentes.classList.remove("is-visible");
             frameComponentes.hidden = true;
             partesPC.forEach((p) => {
@@ -343,7 +369,7 @@ function componentes() {
         }
     });
     document.addEventListener('keydown', (event) => { // Sai da tela com o botão 'ESCAPE'
-        if (event.key === "Escape" && frameComponentes.classList.contains("is-visible")){
+        if (event.key === "Escape" && frameComponentes.classList.contains("is-visible")) {
             frameComponentes.classList.remove("is-visible");
             frameComponentes.hidden = true;
             partesPC.forEach((p) => {

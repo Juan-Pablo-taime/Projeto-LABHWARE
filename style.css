@@ -198,7 +198,6 @@ main #botaoInicio:hover {
 
 #butbranco {
     background-color: rgb(222, 222, 222);
-
 }
 
 #butbranco:hover {
@@ -564,4 +563,48 @@ main #botaoInicio:hover {
 #cabecalho-nome-hide div{
     width: 75%;
     height: 100%;
+}
+
+.botaoKaboom {
+    transition: 2s transform ease-in ;
+    transform: scale(0, 0);
+    pointer-events: none;
+}
+
+.botoesComponentesPCKaboom {
+    transition: scale 1s ease-out, filter 1s ease-out;
+    filter: blur(4px);
+    cursor: default;
+    pointer-events: none;
+}
+
+.botoesComponentesPCKaboom input {
+    pointer-events: none;
+}
+
+#flashbang{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: 5s background-color ease-out, 7s color ease-out;
+    user-select: none;
+}
+
+.flashbangIn{
+    background-color: transparent;
+    color: transparent;
+}
+.flashbangOut{
+    background-color: white;
+    color: black;
+}
+
+#flashbang div{
+    position: relative;
+    text-align: center;
+    font-size: 100%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99;
 }
